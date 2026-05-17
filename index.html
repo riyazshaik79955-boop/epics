@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>NOVA SQUAD - EPICS Showcase</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+
+            --bg-primary: #070707;
+            --accent-cyan: #00e5ff;
+            --accent-purple: #7c3aed;
+            --text-white: #f8fafc;
+            --text-muted: #94a3b8;
+
+            --glass-bg: rgba(15, 23, 42, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            font-family: 'Poppins', sans-serif;
+
+            background:
+                radial-gradient(circle at top left,
+                    rgba(124, 58, 237, 0.15),
+                    transparent 30%),
+
+                radial-gradient(circle at bottom right,
+                    rgba(0, 229, 255, 0.12),
+                    transparent 30%),
+
+                #070707;
+
+            color: var(--text-white);
+
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* PREMIUM BLOBS */
+
+        .blob {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -3;
+            opacity: 0.35;
+            animation: blobMove 15s infinite alternate ease-in-out;
+        }
+
+        .blob1 {
+            background: #7c3aed;
+            top: -100px;
+            left: -100px;
+        }
+
+        .blob2 {
+            background: #00e5ff;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        @keyframes blobMove {
+
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(80px, -50px) scale(1.2);
+            }
+        }
+
+        /* CURSOR GLOW */
+
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            pointer-events: none;
+
+            background:
+                radial-gradient(circle,
+                    rgba(0, 229, 255, 0.10),
+                    transparent 70%);
+
+            transform: translate(-50%, -50%);
+            z-index: -2;
+        }
+
+        /* PARTICLES */
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .glass {
+
+            background: var(--glass-bg);
+
+            backdrop-filter: blur(18px);
+
+            border: 1px solid var(--glass-border);
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* HERO */
+
+        .hero {
+
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 60px;
+
+            align-items: center;
+
+            padding: 50px;
+        }
+
+        .hero-image {
+
+            text-align: center;
+
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        .hero-image img {
+
+            width: 100%;
+            max-width: 400px;
+
+            border-radius: 25px;
+
+            border: 2px solid var(--accent-cyan);
+
+            box-shadow:
+                0 0 50px rgba(0, 229, 255, 0.3);
+
+            transition: 0.4s;
+        }
+
+        .hero-image:hover img {
+
+            transform: scale(1.03);
+
+            box-shadow:
+                0 0 80px rgba(0, 229, 255, 0.4);
+        }
+
+        .hero-details h2 {
+
+            color: var(--text-muted);
+
+            font-weight: 300;
+
+            margin-bottom: 15px;
+
+            animation: fadeUp 1.2s ease forwards;
+
+            opacity: 0;
+        }
+
+        .hero-details h1 {
+
+            font-size: 4rem;
+
+            font-weight: 800;
+
+            line-height: 1.1;
+
+            background:
+                linear-gradient(45deg,
+                    var(--accent-cyan),
+                    var(--accent-purple));
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            animation: textReveal 1.2s ease forwards;
+
+            opacity: 0;
+        }
+
+        .glowing-line {
+
+            width: 120px;
+            height: 4px;
+
+            margin: 25px 0;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(90deg,
+                    var(--accent-cyan),
+                    var(--accent-purple));
+
+            animation: glow 2s infinite alternate;
+        }
+
+        .mentor-info {
+
+            animation: fadeUp 1.5s ease forwards;
+
+            opacity: 0;
+
+            animation-delay: 0.3s;
+        }
+
+        .mentor-info h3 {
+
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .mentor-info p {
+
+            color: var(--text-muted);
+
+            margin-bottom: 8px;
+        }
+
+        /* TEAM */
+
+        .team-section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+
+            text-align: center;
+
+            font-size: 3rem;
+
+            margin-bottom: 60px;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(45deg,
+                    var(--accent-cyan),
+                    var(--accent-purple));
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .team-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+
+            gap: 30px;
+        }
+
+        .team-card {
+
+            padding: 35px;
+
+            text-align: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+            transition: 0.4s ease;
+        }
+
+        .team-card::before {
+
+            content: '';
+
+            position: absolute;
+
+            inset: -2px;
+
+            background:
+                linear-gradient(45deg,
+                    var(--accent-cyan),
+                    var(--accent-purple));
+
+            z-index: -1;
+
+            border-radius: 25px;
+
+            opacity: 0.7;
+        }
+
+        .team-card:hover {
+
+            transform:
+                translateY(-15px)
+                scale(1.03);
+
+            box-shadow:
+                0 0 30px rgba(0, 229, 255, 0.2),
+                0 0 60px rgba(124, 58, 237, 0.2);
+        }
+
+        .team-image {
+
+            width: 130px;
+            height: 130px;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            margin: auto auto 20px;
+
+            border: 3px solid var(--accent-cyan);
+
+            box-shadow:
+                0 0 30px rgba(0, 229, 255, 0.3);
+
+            transition: 0.4s;
+        }
+
+        .team-image img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: 0.4s;
+        }
+
+        .team-card:hover .team-image {
+
+            transform: scale(1.08);
+        }
+
+        .team-card:hover .team-image img {
+
+            transform: scale(1.1);
+        }
+
+        .team-name {
+
+            font-size: 1.5rem;
+
+            margin-bottom: 8px;
+        }
+
+        .team-role {
+
+            color: var(--accent-cyan);
+        }
+
+        /* UPLOAD */
+
+        .upload-section {
+
+            padding: 100px 0;
+        }
+
+        .upload-container {
+
+            max-width: 700px;
+
+            margin: auto;
+
+            padding: 50px;
+
+            text-align: center;
+        }
+
+        .upload-box {
+
+            border: 2px dashed var(--accent-cyan);
+
+            border-radius: 25px;
+
+            padding: 60px 40px;
+
+            margin-bottom: 30px;
+
+            transition: 0.4s;
+
+            animation: pulse 2s infinite;
+        }
+
+        .upload-box:hover {
+
+            transform: scale(1.02);
+
+            border-color: var(--accent-purple);
+        }
+
+        .upload-icon {
+
+            font-size: 4rem;
+
+            color: var(--accent-cyan);
+
+            margin-bottom: 20px;
+        }
+
+        .upload-text {
+
+            color: var(--text-muted);
+
+            margin-bottom: 30px;
+        }
+
+        .upload-btn {
+
+            border: none;
+
+            padding: 15px 40px;
+
+            border-radius: 50px;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 1rem;
+
+            background:
+                linear-gradient(45deg,
+                    var(--accent-cyan),
+                    var(--accent-purple));
+
+            transition: 0.4s;
+        }
+
+        .upload-btn:hover {
+
+            transform:
+                translateY(-5px)
+                scale(1.05);
+
+            box-shadow:
+                0 0 20px rgba(0, 229, 255, 0.4),
+                0 0 40px rgba(124, 58, 237, 0.3);
+
+            filter: brightness(1.1);
+        }
+
+        .file-categories {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+            gap: 12px;
+        }
+
+        .category-tag {
+
+            padding: 10px 18px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            color: var(--text-muted);
+        }
+
+        /* FOOTER */
+
+        .footer {
+
+            padding: 80px 0 40px;
+
+            text-align: center;
+        }
+
+        .footer-text {
+
+            color: var(--text-muted);
+
+            margin-bottom: 25px;
+        }
+
+        .social-icons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+        }
+
+        .social-icon {
+
+            width: 55px;
+            height: 55px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 1.3rem;
+
+            background:
+                linear-gradient(45deg,
+                    var(--accent-cyan),
+                    var(--accent-purple));
+
+            transition: 0.4s;
+        }
+
+        .social-icon:hover {
+
+            transform:
+                translateY(-8px)
+                scale(1.1);
+
+            box-shadow:
+                0 0 25px rgba(0, 229, 255, 0.4);
+        }
+
+        .quote {
+
+            max-width: 650px;
+
+            margin: auto;
+
+            color: var(--text-muted);
+
+            font-style: italic;
+        }
+
+        /* FADE */
+
+        .fade-in {
+
+            opacity: 0;
+
+            transform:
+                translateY(80px)
+                scale(0.95);
+
+            transition:
+                opacity 1s ease,
+                transform 1s ease;
+        }
+
+        .fade-in.visible {
+
+            opacity: 1;
+
+            transform:
+                translateY(0)
+                scale(1);
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes glow {
+
+            from {
+                box-shadow:
+                    0 0 10px var(--accent-cyan);
+            }
+
+            to {
+                box-shadow:
+                    0 0 25px var(--accent-cyan),
+                    0 0 40px var(--accent-purple);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes textReveal {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(50px);
+
+                letter-spacing: 10px;
+
+                filter: blur(10px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+                letter-spacing: 0;
+
+                filter: blur(0);
+            }
+        }
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+        /* SCROLLBAR */
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+
+            background:
+                linear-gradient(
+                    var(--accent-cyan),
+                    var(--accent-purple));
+
+            border-radius: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px) {
+
+            .hero-content {
+
+                grid-template-columns: 1fr;
+
+                text-align: center;
+
+                gap: 40px;
+
+                padding: 25px;
+            }
+
+            .hero-details h1 {
+
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+
+                font-size: 2.3rem;
+            }
+
+            .upload-container {
+
+                padding: 25px;
+            }
+        }
+
+        @media(max-width:480px) {
+
+            .hero-details h1 {
+
+                font-size: 2rem;
+            }
+
+            .section-title {
+
+                font-size: 1.8rem;
+            }
+
+            .upload-box {
+
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PREMIUM BLOBS -->
+
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+
+    <!-- CURSOR GLOW -->
+
+    <div class="cursor-glow"></div>
+
+    <!-- PARTICLES -->
+
+    <div id="particles-js"></div>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="hero-content glass fade-in">
+
+                <div class="hero-image">
+
+                    <!-- YOUR IMAGE -->
+
+                    <img src="mentor.jpeg" alt="Mentor">
+
+                </div>
+
+                <div class="hero-details">
+
+                    <h2>NOVA SQUAD PRESENTS</h2>
+
+                    <h1>EPICS Project Showcase</h1>
+
+                    <div class="glowing-line"></div>
+
+                    <div class="mentor-info">
+
+                        <h3>Dr. C.S.S.Anupama</h3>
+
+                        <p>Senior Project Mentor</p>
+
+                        <p>Department of Computer Science</p>
+
+                        <p>SAHE University</p>
+
+                        <p>Kaanur, vijayawada</p>
+
+                        <p>"Innovation happens when passion meets purpose"</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TEAM -->
+
+    <section class="team-section">
+
+        <div class="container">
+
+            <h2 class="section-title fade-in">
+                Meet NOVA SQUAD
+            </h2>
+
+            <div class="team-grid">
+
+                <!-- CARD -->
+
+                <div class="team-card glass fade-in">
+
+                    <div class="team-image">
+
+                        <img src="lead-dev.jpeg">
+
+                    </div>
+
+                    <h3 class="team-name">Shaik Riyaaz</h3>
+
+                    <p class="team-role">
+                        Lead Developer
+                    </p>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div class="team-card glass fade-in">
+
+                    <div class="team-image">
+
+                        <img src="ui-designer.jpeg">
+
+                    </div>
+
+                    <h3 class="team-name">Sk Nurjaha</h3>
+
+                    <p class="team-role">
+                        UI/UX Designer
+                    </p>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div class="team-card glass fade-in">
+
+                    <div class="team-image">
+
+                        <img src="backend-eng.jpeg">
+
+                    </div>
+
+                    <h3 class="team-name">S Pragna sundhari</h3>
+
+                    <p class="team-role">
+                        Backend Engineer
+                    </p>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div class="team-card glass fade-in">
+
+                    <div class="team-image">
+
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5dc?auto=format&fit=crop&w=300&q=80">
+
+                    </div>
+
+                    <h3 class="team-name">K Krishna kumar</h3>
+
+                    <p class="team-role">
+                        Project Manager
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- UPLOAD -->
+
+    <section class="upload-section">
+
+        <div class="container">
+
+            <h2 class="section-title fade-in">
+                Project Upload Center
+            </h2>
+
+            <div class="upload-container glass fade-in">
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">
+
+                        <i class="fas fa-cloud-upload-alt"></i>
+
+                    </div>
+
+                    <p class="upload-text">
+
+                        Drag & drop your project files here
+                        or click to browse
+
+                    </p>
+
+                    <button class="upload-btn">
+
+                        <i class="fas fa-upload"></i>
+
+                        Upload Files
+
+                    </button>
+
+                </div>
+
+                <div class="file-categories">
+
+                    <span class="category-tag">Reports</span>
+
+                    <span class="category-tag">PPTs</span>
+
+                    <span class="category-tag">Images</span>
+
+                    <span class="category-tag">Documents</span>
+
+                    <span class="category-tag">Videos</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p class="footer-text fade-in">
+
+                Built with passion by NOVA SQUAD
+
+            </p>
+
+            <div class="social-icons">
+
+                <a href="#" class="social-icon">
+                    <i class="fab fa-github"></i>
+                </a>
+
+                <a href="#" class="social-icon">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+
+                <a href="#" class="social-icon">
+                    <i class="fab fa-twitter"></i>
+                </a>
+
+                <a href="#" class="social-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+            </div>
+
+            <p class="footer-text">
+
+                Tech University • Computer Science Department
+
+            </p>
+
+            <p class="quote fade-in">
+
+                "The future belongs to those who believe
+                in the beauty of their dreams."
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- PARTICLES -->
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+
+        /* PARTICLES */
+
+        particlesJS('particles-js', {
+
+            particles: {
+
+                number: {
+
+                    value: 80,
+
+                    density: {
+
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+
+                color: {
+                    value: "#00e5ff"
+                },
+
+                shape: {
+                    type: "circle"
+                },
+
+                opacity: {
+                    value: 0.5,
+                    random: true
+                },
+
+                size: {
+                    value: 3,
+                    random: true
+                },
+
+                line_linked: {
+
+                    enable: true,
+
+                    distance: 150,
+
+                    color: "#7c3aed",
+
+                    opacity: 0.4,
+
+                    width: 1
+                },
+
+                move: {
+
+                    enable: true,
+
+                    speed: 2,
+
+                    random: true,
+
+                    out_mode: "out"
+                }
+            },
+
+            interactivity: {
+
+                detect_on: "canvas",
+
+                events: {
+
+                    onhover: {
+
+                        enable: true,
+                        mode: "repulse"
+                    },
+
+                    onclick: {
+
+                        enable: true,
+                        mode: "push"
+                    }
+                }
+            }
+        });
+
+        /* SCROLL REVEAL */
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('visible');
+                }
+
+            });
+
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+
+            observer.observe(el);
+
+        });
+
+        /* CURSOR GLOW */
+
+        const glow = document.querySelector(".cursor-glow");
+
+        document.addEventListener("mousemove", (e) => {
+
+            glow.style.left = e.clientX + "px";
+
+            glow.style.top = e.clientY + "px";
+
+        });
+
+        /* TILT EFFECT */
+
+        document.querySelectorAll('.team-card').forEach(card => {
+
+            card.addEventListener('mousemove', (e) => {
+
+                const rect = card.getBoundingClientRect();
+
+                const x = e.clientX - rect.left;
+
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+
+                const centerY = rect.height / 2;
+
+                const rotateX = (y - centerY) / 12;
+
+                const rotateY = (centerX - x) / 12;
+
+                card.style.transform =
+
+                    `perspective(1000px)
+                     rotateX(${rotateX}deg)
+                     rotateY(${rotateY}deg)
+                     translateY(-10px)`;
+
+            });
+
+            card.addEventListener('mouseleave', () => {
+
+                card.style.transform =
+
+                   'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
